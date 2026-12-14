@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FinOps Cost Calculator: AWS Multi-Tier Web App</title>
+<meta name="description" content="Model baseline AWS spend, toggle optimization levers, and compare before/after cost.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <h1>FinOps Cost Calculator</h1>
+  <p>AWS us-east-1, multi-tier web app. All prices are On-Demand list prices in USD per month (730 h). See <a href="PRICING_AUDIT.md">pricing audit</a>.</p>
+</header>
+
+<main>
+  <section class="summary" aria-label="Cost summary" aria-live="polite">
+    <div class="card"><span class="k">Monthly baseline</span><strong id="sum-base">$0</strong></div>
+    <div class="card"><span class="k">Monthly optimized</span><strong id="sum-opt">$0</strong></div>
+    <div class="card good" id="card-save"><span class="k">Total savings</span><strong id="sum-save">$0</strong></div>
+    <div class="card good" id="card-pct"><span class="k">Percent saved</span><strong id="sum-pct">0%</strong></div>
+  </section>
+
+  <section id="warnings" class="warnings" aria-label="Availability guardrails"></section>
+
+  <div class="grid">
+    <section class="panel" aria-labelledby="h-levers">
+      <div class="panel-head">
+        <h2 id="h-levers">Optimization levers</h2>
+        <div class="btns">
+          <button type="button" id="btn-recommend">Apply recommended</button>
+          <button type="button" id="btn-reset" class="secondary">Reset to baseline</button>
+        </div>
+      </div>
+      <div id="levers"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="h-inputs">
+      <div class="panel-head"><h2 id="h-inputs">Workload profile</h2></div>
+      <div id="inputs" class="inputs"></div>
+      <p id="input-note" class="note" role="status"></p>
+    </section>
+  </div>
+
+  <section class="panel" aria-labelledby="h-chart">
+    <h2 id="h-chart">Baseline vs optimized</h2>
+    <div id="chart" class="chart"></div>
+    <div id="legend" class="legend"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-unit">
+    <h2 id="h-unit">Unit economics</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Metric</th><th class="num">Baseline</th><th class="num">Optimized</th></tr></thead>
+        <tbody id="unit-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-lines">
+    <h2 id="h-lines">Line-item bill of materials</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Category</th><th>Item</th><th>Calculation</th><th class="num">Baseline</th><th class="num">Optimized</th></tr></thead>
+        <tbody id="lines-body"></tbody>
+        <tfoot id="lines-foot"></tfoot>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer><p>Estimates only. Verify rates in the AWS Pricing Calculator before making purchasing decisions.</p></footer>
+<script src="src/model.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
